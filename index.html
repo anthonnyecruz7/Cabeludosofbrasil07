@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cabeludos For Brasil by Ac_7</title>
+  <style>
+    :root {
+      --verde: #009739;
+      --amarelo: #FFDF00;
+      --azul: #002776;
+      --dourado: #D4AF37;
+      --dourado-claro: #F6E27A;
+      --fundo: #090612;
+      --superficie: #140c24;
+      --card: rgba(255, 255, 255, 0.04);
+      --borda: rgba(212, 175, 55, 0.22);
+      --texto: #F8F6FF;
+      --suave: rgba(248, 246, 255, 0.72);
+      --erro: #ff6b7a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at 50% 10%, #2a1746 0%, var(--superficie) 55%, var(--fundo) 100%);
+      color: var(--texto);
+      display: flex;
+      justify-content: center;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 460px;
+      min-height: 100vh;
+      background: rgba(12, 8, 24, 0.92);
+      border-left: 1px solid var(--borda);
+      border-right: 1px solid var(--borda);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    /* Splash */
+    .splash {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: radial-gradient(circle at 50% 25%, #2e184d 0%, #0d0719 75%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      text-align: center;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    .splash.oculta { opacity: 0; visibility: hidden; pointer-events: none; }
+
+    .logo-wrap {
+      position: relative;
+      width: 164px;
+      height: 164px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+    }
+
+    .fenix {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      animation: pulsar 3.6s ease-in-out infinite alternate;
+    }
+
+    @keyframes pulsar {
+      from { transform: scale(0.96); filter: drop-shadow(0 0 8px rgba(0, 151, 57, 0.45)); }
+      to { transform: scale(1.04); filter: drop-shadow(0 0 18px rgba(246, 226, 122, 0.7)); }
+    }
+
+    .orb {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 28%, rgba(255,255,255,0.55), rgba(114,68,180,0.65) 45%, #120922 85%);
+      border: 1.5px solid rgba(246, 226, 122, 0.65);
+      box-shadow: 0 0 28px rgba(114, 68, 180, 0.55);
+      animation: flutuar 3.2s ease-in-out infinite alternate;
+    }
+
+    @keyframes flutuar {
+      from { transform: translateY(2px); }
+      to { transform: translateY(-6px); }
+    }
+
+    .base-orb {
+      position: absolute;
+      bottom: 8px;
+      width: 72px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(90deg, #6c5214, var(--dourado-claro), #6c5214);
+    }
+
+    .splash h1 {
+      font-size: 1.75rem;
+      background: linear-gradient(135deg, #fff, var(--dourado-claro), #7bffb2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .splash .sub {
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--dourado-claro);
+      margin: 6px 0 18px;
+    }
+
+    .splash p {
+      color: var(--suave);
+      font-size: 0.95rem;
+      max-width: 320px;
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+
+    /* Botões e inputs */
+    .btn {
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 999px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .btn-verde {
+      background: linear-gradient(135deg, var(--verde), #00c853);
+      color: #061b0e;
+    }
+
+    .btn-verde:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--borda);
+      color: var(--dourado-claro);
+    }
+
+    .btn-danger {
+      background: rgba(255, 77, 94, 0.14);
+      border: 1px solid rgba(255, 77, 94, 0.45);
+      color: #ff949f;
+    }
+
+    .field {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--borda);
+      background: rgba(255,255,255,0.05);
+      color: var(--texto);
+      font-size: 0.92rem;
+    }
+
+    /* Tela de Auth */
+    .auth-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: radial-gradient(circle at 50% 15%, #2a1746 0%, #090612 80%);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .auth-screen.aberta { display: flex; }
+
+    .auth-card {
+      width: 100%;
+      max-width: 390px;
+      background: rgba(20, 12, 36, 0.95);
+      border: 1px solid var(--borda);
+      border-radius: 20px;
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .auth-card h2 {
+      font-size: 1.35rem;
+      color: var(--dourado-claro);
+      text-align: center;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: rgba(255,255,255,0.04);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .auth-tab {
+      padding: 9px;
+      border: none;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--suave);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .auth-tab.ativa {
+      background: var(--verde);
+      color: #061b0e;
+    }
+
+    .auth-msg {
+      font-size: 0.82rem;
+      color: var(--erro);
+      min-height: 18px;
+      text-align: center;
+    }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      height: 56px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(12, 8, 24, 0.9);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.12rem;
+      letter-spacing: 0.02em;
+      color: var(--dourado-claro);
+    }
+
+    .status-pill {
+      font-size: 0.68rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--borda);
+      color: var(--dourado-claro);
+      margin-left: 8px;
+    }
+
+    .icon-btn {
+      background: none;
+      border: none;
+      color: var(--texto);
+      font-size: 1.25rem;
+      cursor: pointer;
+      padding: 6px;
+      position: relative;
+    }
+
+    .badge-dot {
+      position: absolute;
+      top: 6px;
+      right: 5px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #ff3040;
+      display: none;
+    }
+
+    .badge-dot.visivel { display: block; }
+
+    /* Views */
+    .view {
+      display: none;
+      flex: 1;
+      padding-bottom: 76px;
+      overflow-y: auto;
+    }
+
+    .view.ativa { display: block; }
+
+    /* Stories */
+    .stories {
+      display: flex;
+      gap: 14px;
+      padding: 14px 16px;
+      overflow-x: auto;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .story-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      min-width: 68px;
+      cursor: pointer;
+    }
+
+    .story-ring {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      padding: 2.5px;
+      background: linear-gradient(45deg, var(--verde), var(--amarelo), #d62976);
+      display: grid;
+      place-items: center;
+    }
+
+    .story-ring.add {
+      background: none;
+      border: 1.5px dashed var(--dourado);
+    }
+
+    .story-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #170f2b;
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      overflow: hidden;
+    }
+
+    .story-inner img { width: 100%; height: 100%; object-fit: cover; }
+    .story-label { font-size: 0.72rem; color: var(--suave); max-width: 72px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    /* Feed */
+    .empty-state {
+      margin: 44px 20px;
+      padding: 36px 22px;
+      text-align: center;
+      border-radius: 18px;
+      border: 1px dashed var(--borda);
+      background: var(--card);
+    }
+
+    .empty-state h2 { font-size: 1.05rem; margin-bottom: 8px; }
+    .empty-state p { font-size: 0.88rem; color: var(--suave); line-height: 1.5; margin-bottom: 18px; }
+
+    .post {
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      padding-bottom: 14px;
+    }
+
+    .post-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+    }
+
+    .post-user { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 0.92rem; }
+    .avatar-sm {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: #281847; border: 1px solid var(--borda);
+      display: grid; place-items: center; font-size: 0.85rem;
+    }
+
+    .post-media {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      background: #100a1f;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .post-media img { width: 100%; height: 100%; object-fit: cover; }
+
+    .post-actions {
+      display: flex;
+      gap: 14px;
+      padding: 10px 16px 6px;
+      font-size: 1.35rem;
+    }
+
+    .post-caption { padding: 0 16px; font-size: 0.9rem; line-height: 1.45; }
+    .post-comments { padding: 6px 16px 0; font-size: 0.83rem; color: var(--suave); }
+
+    /* Explore Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      padding-top: 2px;
+    }
+
+    .grid-tile {
+      aspect-ratio: 1 / 1;
+      background: #170f2b;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      color: var(--suave);
+      font-size: 0.8rem;
+      padding: 4px;
+      text-align: center;
+    }
+
+    .grid-tile img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Create Form */
+    .form-box { padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+
+    /* Profile */
+    .profile-head { padding: 18px 16px; display: flex; align-items: center; gap: 18px; }
+    .avatar-lg {
+      width: 78px; height: 78px; border-radius: 50%;
+      background: #281847; border: 2px solid var(--dourado);
+      display: grid; place-items: center; font-size: 1.8rem; flex-shrink: 0;
+    }
+    .stats { display: flex; gap: 22px; text-align: center; }
+    .stats strong { display: block; font-size: 1.05rem; }
+    .stats span { font-size: 0.78rem; color: var(--suave); }
+    .bio { padding: 0 16px 14px; font-size: 0.88rem; line-height: 1.45; }
+    .profile-actions { display: flex; gap: 8px; padding: 0 16px 14px; }
+    .btn-mini {
+      flex: 1; padding: 9px 10px; border-radius: 10px;
+      border: 1px solid var(--borda); background: var(--card);
+      color: var(--texto); font-weight: 600; font-size: 0.82rem; cursor: pointer;
+    }
+
+    /* Notifications */
+    .notif-list { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+    .notif-item { padding: 12px 14px; border-radius: 12px; background: var(--card); border: 1px solid rgba(255,255,255,0.07); font-size: 0.88rem; }
+
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      max-width: 460px;
+      height: 58px;
+      background: rgba(12, 8, 24, 0.95);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid rgba(255,255,255,0.09);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      z-index: 30;
+    }
+
+    .nav-item {
+      background: none; border: none; color: var(--suave);
+      font-size: 1.35rem; cursor: pointer; padding: 8px;
+    }
+    .nav-item.ativa { color: var(--dourado-claro); }
+
+    /* Modal */
+    .modal {
+      position: fixed; inset: 0; z-index: 70;
+      background: rgba(0,0,0,0.75);
+      display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal.aberta { display: flex; }
+    .modal-card {
+      width: 100%; max-width: 360px;
+      background: #170f2b; border: 1px solid var(--borda);
+      border-radius: 18px; padding: 20px; text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <!-- Splash -->
+  <div class="splash" id="splash">
+    <div class="logo-wrap">
+      <svg class="fenix" viewBox="0 0 200 200" aria-hidden="true">
+        <defs>
+          <linearGradient id="gFenix" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#009739"/>
+            <stop offset="50%" stop-color="#FFDF00"/>
+            <stop offset="100%" stop-color="#D4AF37"/>
+          </linearGradient>
+        </defs>
+        <path d="M100 132 C50 120, 16 90, 10 48 C36 68, 56 74, 76 58 C56 46, 42 30, 40 16 C62 30, 76 48, 90 72" fill="none" stroke="url(#gFenix)" stroke-width="4" stroke-linecap="round"/>
+        <path d="M100 132 C150 120, 184 90, 190 48 C164 68, 144 74, 124 58 C144 46, 158 30, 160 16 C138 30, 124 48, 110 72" fill="none" stroke="url(#gFenix)" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <div class="orb"></div>
+      <div class="base-orb"></div>
+    </div>
+    <h1>Cabeludos For Brasil</h1>
+    <div class="sub">by Ac_7</div>
+    <p>Cada pessoa com sua própria conta, perfil e evolução capilar sincronizados em tempo real.</p>
+    <button class="btn btn-verde" style="max-width:300px;" onclick="entrarSplash()">Entrar no aplicativo</button>
+  </div>
+
+  <!-- Tela de Login / Cadastro -->
+  <div class="auth-screen" id="authScreen">
+    <div class="auth-card">
+      <h2>Cabeludos For Brasil</h2>
+      <div class="auth-tabs">
+        <button class="auth-tab ativa" id="tabLogin" onclick="trocarModoAuth('login')">Entrar</button>
+        <button class="auth-tab" id="tabCadastro" onclick="trocarModoAuth('cadastro')">Criar conta</button>
+      </div>
+
+      <div id="camposCadastro" style="display:none; flex-direction:column; gap:10px;">
+        <input class="field" id="authNome" placeholder="Seu nome" />
+        <input class="field" id="authArroba" placeholder="Seu @usuário (ex: joao_br)" />
+      </div>
+
+      <input class="field" type="email" id="authEmail" placeholder="Seu e-mail" />
+      <input class="field" type="password" id="authSenha" placeholder="Sua senha (mín. 6 caracteres)" />
+
+      <div class="auth-msg" id="authMsg"></div>
+
+      <button class="btn btn-verde" id="btnAuth" onclick="enviarAuth()">Entrar na conta</button>
+    </div>
+  </div>
+
+  <div class="app">
+    <header class="topbar">
+      <div style="display:flex; align-items:center;">
+        <span class="brand">Cabeludos For BR</span>
+        <span class="status-pill" id="syncStatus">Conectando...</span>
+      </div>
+      <div style="display:flex; gap:6px;">
+        <button class="icon-btn" title="Notificações" onclick="abrirView('view-notif', this)">
+          🔔<span class="badge-dot" id="notifDot"></span>
+        </button>
+        <button class="icon-btn" title="Compartilhar" onclick="abrirModal()">📤</button>
+      </div>
+    </header>
+
+    <!-- FEED -->
+    <section class="view ativa" id="view-feed">
+      <div class="stories" id="storiesBar"></div>
+      <div id="feedList"></div>
+    </section>
+
+    <!-- EXPLORAR -->
+    <section class="view" id="view-explore">
+      <div class="grid-3" id="exploreGrid"></div>
+    </section>
+
+    <!-- CRIAR -->
+    <section class="view" id="view-create">
+      <div class="form-box">
+        <h2 style="font-size:1.1rem;">Nova publicação</h2>
+        <p style="font-size:0.84rem; color:var(--suave);" id="createAs"></p>
+        <input class="field" id="inpTipo" placeholder="Tipo (ex: Story, Evolução, Finalização)" />
+        <input class="field" type="file" accept="image/*" id="inpFoto" />
+        <textarea class="field" rows="3" id="inpLegenda" placeholder="Escreva sua evolução ou legenda..."></textarea>
+        <button class="btn btn-verde" id="btnPublicar" onclick="publicar()">Publicar no feed</button>
+      </div>
+    </section>
+
+    <!-- NOTIFICAÇÕES -->
+    <section class="view" id="view-notif">
+      <div class="notif-list" id="notifList"></div>
+    </section>
+
+    <!-- PERFIL -->
+    <section class="view" id="view-profile">
+      <div class="profile-head">
+        <div class="avatar-lg" id="profileAvatar">👤</div>
+        <div class="stats">
+          <div><strong id="statPosts">0</strong><span>Meus Posts</span></div>
+          <div><strong id="statStories">0</strong><span>Meus Stories</span></div>
+          <div><strong id="statLikes">0</strong><span>Curtidas</span></div>
+        </div>
+      </div>
+      <div class="bio">
+        <strong id="profileName">Carregando...</strong>
+        <div style="font-size:0.8rem; color:var(--dourado-claro);" id="profileHandle"></div>
+        <p style="color:var(--suave); margin-top:4px;" id="profileBio">Sem bio ainda.</p>
+      </div>
+      <div class="profile-actions">
+        <button class="btn-mini" onclick="editarPerfil()">Editar perfil</button>
+        <button class="btn-mini" onclick="abrirModal()">Compartilhar</button>
+        <button class="btn-mini btn-danger" onclick="sairConta()">Sair</button>
+      </div>
+      <div class="grid-3" id="profileGrid"></div>
+    </section>
+
+    <nav class="bottom-nav">
+      <button class="nav-item ativa" onclick="abrirView('view-feed', this)">🏠</button>
+      <button class="nav-item" onclick="abrirView('view-explore', this)">🔍</button>
+      <button class="nav-item" onclick="abrirView('view-create', this)">➕</button>
+      <button class="nav-item" onclick="abrirView('view-notif', this)">❤️</button>
+      <button class="nav-item" onclick="abrirView('view-profile', this)">👤</button>
+    </nav>
+  </div>
+
+  <!-- Modal Compartilhar -->
+  <div class="modal" id="shareModal" onclick="if(event.target===this) fecharModal()">
+    <div class="modal-card">
+      <h3 style="margin-bottom:8px;">Cabeludos For Brasil</h3>
+      <p style="font-size:0.85rem; color:var(--suave); margin-bottom:16px;">Envie o link para mais pessoas criarem suas contas.</p>
+      <button class="btn btn-verde" onclick="copiarLink()">Copiar link do app</button>
+    </div>
+  </div>
+
+  <!-- Firebase Auth + Firestore -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getAuth, onAuthStateChanged, createUserWithEmailAndPassword,
+      signInWithEmailAndPassword, signOut
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import {
+      getFirestore, collection, addDoc, onSnapshot, query, orderBy,
+      doc, getDoc, setDoc, updateDoc, increment, arrayUnion, arrayRemove, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDpGk9nokOtfW9MhyNrbG07553e7GkWngE",
+      authDomain: "cabeludos-for-brasil.firebaseapp.com",
+      projectId: "cabeludos-for-brasil",
+      storageBucket: "cabeludos-for-brasil.firebasestorage.app",
+      messagingSenderId: "500690571727",
+      appId: "1:500690571727:web:f4f1328f8124a499f482ba",
+      measurementId: "G-8SZEKH1SDX"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let usuarioAtual = null;
+    let perfilAtual = { nome: 'Usuário', arroba: 'usuario', bio: 'Evoluindo com a comunidade Cabeludos For Brasil.' };
+    let modoAuth = 'login';
+    let splashJaFechada = false;
+    let posts = [];
+    let notifs = [];
+    let unsubPosts = null;
+    let unsubNotifs = null;
+
+    function atualizarVisibilidadeAuth() {
+      const authScreen = document.getElementById('authScreen');
+      if (!splashJaFechada) {
+        authScreen.classList.remove('aberta');
+        return;
+      }
+      if (!usuarioAtual) {
+        authScreen.classList.add('aberta');
+      } else {
+        authScreen.classList.remove('aberta');
+      }
+    }
+
+    window.entrarSplash = function() {
+      splashJaFechada = true;
+      document.getElementById('splash').classList.add('oculta');
+      atualizarVisibilidadeAuth();
+    };
+
+    window.trocarModoAuth = function(modo) {
+      modoAuth = modo;
+      document.getElementById('tabLogin').classList.toggle('ativa', modo === 'login');
+      document.getElementById('tabCadastro').classList.toggle('ativa', modo === 'cadastro');
+      document.getElementById('camposCadastro').style.display = modo === 'cadastro' ? 'flex' : 'none';
+      document.getElementById('btnAuth').textContent = modo === 'cadastro' ? 'Criar minha conta' : 'Entrar na conta';
+      document.getElementById('authMsg').textContent = '';
+    };
+
+    window.enviarAuth = async function() {
+      const email = document.getElementById('authEmail').value.trim();
+      const senha = document.getElementById('authSenha').value;
+      const nome = document.getElementById('authNome').value.trim();
+      const arroba = document.getElementById('authArroba').value.trim().replace(/^@/, '').toLowerCase();
+      const msg = document.getElementById('authMsg');
+      const btn = document.getElementById('btnAuth');
+
+      if (!email || !senha) {
+        msg.textContent = 'Preencha e-mail e senha.';
+        return;
+      }
+
+      msg.textContent = '';
+      btn.disabled = true;
+
+      try {
+        if (modoAuth === 'cadastro') {
+          if (!nome) {
+            msg.textContent = 'Informe seu nome.';
+            btn.disabled = false;
+            return;
+          }
+          const cred = await createUserWithEmailAndPassword(auth, email, senha);
+          const handle = arroba || nome.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 16) || 'usuario';
+          await setDoc(doc(db, 'users', cred.user.uid), {
+            uid: cred.user.uid,
+            nome,
+            arroba: handle,
+            email,
+            bio: 'Evoluindo com a comunidade Cabeludos For Brasil.',
+            criadoEm: serverTimestamp()
+          });
+        } else {
+          await signInWithEmailAndPassword(auth, email, senha);
+        }
+      } catch (err) {
+        if (err.code === 'auth/email-already-in-use') msg.textContent = 'Esse e-mail já está cadastrado.';
+        else if (err.code === 'auth/invalid-credential' || err.code === 'auth/wrong-password') msg.textContent = 'E-mail ou senha incorretos.';
+        else if (err.code === 'auth/weak-password') msg.textContent = 'A senha precisa ter pelo menos 6 caracteres.';
+        else msg.textContent = 'Erro: ' + err.message;
+      } finally {
+        btn.disabled = false;
+      }
+    };
+
+    window.sairConta = async function() {
+      await signOut(auth);
+      window.abrirView('view-feed', document.querySelectorAll('.nav-item')[0]);
+    };
+
+    async function carregarPerfil(user) {
+      const ref = doc(db, 'users', user.uid);
+      const snap = await getDoc(ref);
+      if (snap.exists()) {
+        perfilAtual = snap.data();
+      } else {
+        const fallback = {
+          uid: user.uid,
+          nome: user.email.split('@')[0],
+          arroba: user.email.split('@')[0].toLowerCase().replace(/[^a-z0-9]/g, ''),
+          email: user.email,
+          bio: 'Evoluindo com a comunidade Cabeludos For Brasil.',
+          criadoEm: serverTimestamp()
+        };
+        await setDoc(ref, fallback);
+        perfilAtual = fallback;
+      }
+      render();
+    }
+
+    function iniciarListeners() {
+      if (unsubPosts) unsubPosts();
+      if (unsubNotifs) unsubNotifs();
+
+      const qPosts = query(collection(db, 'posts'), orderBy('criadoEm', 'desc'));
+      unsubPosts = onSnapshot(qPosts, (snap) => {
+        document.getElementById('syncStatus').textContent = 'Online';
+        posts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        render();
+      }, (err) => {
+        console.warn('Erro no Firestore:', err.message);
+        document.getElementById('syncStatus').textContent = 'Offline';
+      });
+
+      const qNotifs = query(collection(db, 'notifs'), orderBy('criadoEm', 'desc'));
+      unsubNotifs = onSnapshot(qNotifs, (snap) => {
+        notifs = snap.docs.map(d => d.data().texto);
+        if (notifs.length) document.getElementById('notifDot').classList.add('visivel');
+        render();
+      }, () => {});
+    }
+
+    onAuthStateChanged(auth, async (user) => {
+      usuarioAtual = user;
+      if (user) {
+        await carregarPerfil(user);
+        iniciarListeners();
+      } else {
+        if (unsubPosts) unsubPosts();
+        if (unsubNotifs) unsubNotifs();
+        posts = [];
+        notifs = [];
+        document.getElementById('syncStatus').textContent = 'Login';
+      }
+      atualizarVisibilidadeAuth();
+      render();
+    });
+
+    function comprimirImagem(file, maxLado = 760, qualidade = 0.65) {
+      return new Promise((resolve, reject) => {
+        if (!file) return resolve('');
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = reject;
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > height && width > maxLado) {
+              height = Math.round((height * maxLado) / width);
+              width = maxLado;
+            } else if (height >= width && height > maxLado) {
+              width = Math.round((width * maxLado) / height);
+              height = maxLado;
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+
+            let q = qualidade;
+            let dataUrl = canvas.toDataURL('image/jpeg', q);
+            while (dataUrl.length > 700000 && q > 0.25) {
+              q -= 0.12;
+              dataUrl = canvas.toDataURL('image/jpeg', q);
+            }
+            if (dataUrl.length > 850000) {
+              reject(new Error('Imagem grande demais para o Firestore. Tente outra foto.'));
+              return;
+            }
+            resolve(dataUrl);
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    window.abrirView = function(id, btn) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('ativa'));
+      document.getElementById(id).classList.add('ativa');
+      if (btn && btn.classList.contains('nav-item')) {
+        document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('ativa'));
+        btn.classList.add('ativa');
+      }
+      if (id === 'view-notif') document.getElementById('notifDot').classList.remove('visivel');
+      render();
+    };
+
+    window.publicar = async function() {
+      if (!usuarioAtual) return;
+      const btn = document.getElementById('btnPublicar');
+      const tipo = (document.getElementById('inpTipo').value || 'Evolução').trim();
+      const legenda = document.getElementById('inpLegenda').value.trim();
+      const file = document.getElementById('inpFoto').files[0];
+
+      if (!legenda && !file) return;
+
+      btn.disabled = true;
+      btn.textContent = 'Publicando...';
+
+      try {
+        const img = await comprimirImagem(file);
+        await addDoc(collection(db, 'posts'), {
+          autorId: usuarioAtual.uid,
+          autorNome: perfilAtual.nome,
+          autorArroba: perfilAtual.arroba,
+          tipo,
+          legenda,
+          img,
+          likes: 0,
+          likedBy: [],
+          comentarios: [],
+          criadoEm: serverTimestamp()
+        });
+        await addDoc(collection(db, 'notifs'), {
+          texto: `@${perfilAtual.arroba} publicou "${tipo}".`,
+          criadoEm: serverTimestamp()
+        });
+        document.getElementById('inpTipo').value = '';
+        document.getElementById('inpLegenda').value = '';
+        document.getElementById('inpFoto').value = '';
+        window.abrirView('view-feed', document.querySelectorAll('.nav-item')[0]);
+      } catch (err) {
+        alert('Erro ao publicar: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Publicar no feed';
+      }
+    };
+
+    window.curtir = async function(id) {
+      if (!usuarioAtual) return;
+      const p = posts.find(x => x.id === id);
+      if (!p) return;
+      const likedBy = Array.isArray(p.likedBy) ? p.likedBy : [];
+      const jaCurtiu = likedBy.includes(usuarioAtual.uid);
+      const ref = doc(db, 'posts', id);
+      if (jaCurtiu) {
+        await updateDoc(ref, {
+          likes: increment(-1),
+          likedBy: arrayRemove(usuarioAtual.uid)
+        });
+      } else {
+        await updateDoc(ref, {
+          likes: increment(1),
+          likedBy: arrayUnion(usuarioAtual.uid)
+        });
+      }
+    };
+
+    window.comentar = async function(id) {
+      if (!usuarioAtual) return;
+      const texto = prompt('Escreva um comentário:');
+      if (!texto || !texto.trim()) return;
+      await updateDoc(doc(db, 'posts', id), {
+        comentarios: arrayUnion(`@${perfilAtual.arroba}: ${texto.trim()}`)
+      });
+    };
+
+    window.editarPerfil = async function() {
+      if (!usuarioAtual) return;
+      const novoNome = prompt('Seu nome:', perfilAtual.nome);
+      if (!novoNome || !novoNome.trim()) return;
+      const novaBio = prompt('Sua bio:', perfilAtual.bio || '');
+      const dados = {
+        nome: novoNome.trim(),
+        bio: (novaBio !== null ? novaBio : perfilAtual.bio || '').trim()
+      };
+      await updateDoc(doc(db, 'users', usuarioAtual.uid), dados);
+      perfilAtual = { ...perfilAtual, ...dados };
+      render();
+    };
+
+    window.abrirModal = function() { document.getElementById('shareModal').classList.add('aberta'); };
+    window.fecharModal = function() { document.getElementById('shareModal').classList.remove('aberta'); };
+    window.copiarLink = function() {
+      navigator.clipboard?.writeText(location.href);
+      window.fecharModal();
+    };
+
+    function render() {
+      const uid = usuarioAtual ? usuarioAtual.uid : null;
+      const stories = posts.filter(p => (p.tipo || '').toLowerCase().includes('story'));
+
+      document.getElementById('storiesBar').innerHTML = `
+        <div class="story-item" onclick="abrirView('view-create')">
+          <div class="story-ring add"><div class="story-inner">+</div></div>
+          <span class="story-label">Seu story</span>
+        </div>
+      ` + stories.map(s => `
+        <div class="story-item">
+          <div class="story-ring"><div class="story-inner">${s.img ? `<img src="${s.img}" alt="">` : '✨'}</div></div>
+          <span class="story-label">@${s.autorArroba || 'user'}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('createAs').textContent = usuarioAtual
+        ? `Publicando como ${perfilAtual.nome} (@${perfilAtual.arroba})`
+        : '';
+
+      const feedList = document.getElementById('feedList');
+      if (!posts.length) {
+        feedList.innerHTML = `
+          <div class="empty-state">
+            <h2>Feed vazio e pronto para uso</h2>
+            <p>Nenhuma publicação ainda. Toque em <strong>+</strong> para publicar a primeira evolução.</p>
+            <button class="btn btn-verde" style="max-width:260px;" onclick="abrirView('view-create')">Criar primeira publicação</button>
+          </div>
+        `;
+      } else {
+        feedList.innerHTML = posts.map(p => {
+          const liked = uid && Array.isArray(p.likedBy) && p.likedBy.includes(uid);
+          return `
+            <article class="post">
+              <div class="post-head">
+                <div class="post-user">
+                  <div class="avatar-sm">${(p.autorNome || 'U').slice(0,1).toUpperCase()}</div>
+                  <div>
+                    <div>${p.autorNome || 'Usuário'}</div>
+                    <div style="font-size:0.75rem; color:var(--suave); font-weight:400;">@${p.autorArroba || 'user'}</div>
+                  </div>
+                </div>
+                <span style="font-size:0.78rem; color:var(--dourado-claro);">${p.tipo || 'Evolução'}</span>
+              </div>
+              <div class="post-media">${p.img ? `<img src="${p.img}" alt="">` : '📸'}</div>
+              <div class="post-actions">
+                <button class="icon-btn" onclick="curtir('${p.id}')">${liked ? '❤️' : '🤍'}</button>
+                <button class="icon-btn" onclick="comentar('${p.id}')">💬</button>
+              </div>
+              <div class="post-caption">
+                <strong>${p.likes || 0} curtidas</strong><br/>
+                <strong>@${p.autorArroba || 'user'}</strong> ${p.legenda || ''}
+              </div>
+              <div class="post-comments">
+                ${(p.comentarios || []).map(c => `<div>• ${c}</div>`).join('')}
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      const exploreTiles = posts.map(p => `<div class="grid-tile">${p.img ? `<img src="${p.img}" alt="">` : p.tipo}</div>`).join('');
+      document.getElementById('exploreGrid').innerHTML = exploreTiles || '<div class="grid-tile" style="grid-column:1/-1; aspect-ratio:auto; padding:32px;">Sem publicações ainda</div>';
+
+      const meusPosts = uid ? posts.filter(p => p.autorId === uid) : [];
+      document.getElementById('profileGrid').innerHTML = meusPosts.map(p => `<div class="grid-tile">${p.img ? `<img src="${p.img}" alt="">` : p.tipo}</div>`).join('');
+      document.getElementById('profileAvatar').textContent = (perfilAtual.nome || 'U').slice(0,1).toUpperCase();
+      document.getElementById('profileName').textContent = perfilAtual.nome || 'Usuário';
+      document.getElementById('profileHandle').textContent = '@' + (perfilAtual.arroba || 'user');
+      document.getElementById('profileBio').textContent = perfilAtual.bio || '';
+      document.getElementById('statPosts').textContent = meusPosts.length;
+      document.getElementById('statStories').textContent = meusPosts.filter(p => (p.tipo || '').toLowerCase().includes('story')).length;
+      document.getElementById('statLikes').textContent = meusPosts.reduce((acc, p) => acc + (p.likes || 0), 0);
+
+      document.getElementById('notifList').innerHTML = notifs.length
+        ? notifs.map(n => `<div class="notif-item">${n}</div>`).join('')
+        : '<div class="notif-item" style="color:var(--suave);">Nenhuma notificação ainda.</div>';
+    }
+
+    render();
+  </script>
+</body>
+</html>
